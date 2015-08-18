@@ -25,3 +25,6 @@ It is OK to create a PR based on commits that are only available on `integration
 
 ## What are these strange comments in my Pull Request?
 For example, comments like "Can one of the admins verify this patch?" or "test this please"). These are associated with ARM's Continuous Integration infrastructure and can be safely ignored. Those who are curious can see the documentation for [this Jenkins plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitHub+pull+request+builder+plugin) for more details.
+
+## Can I use the code in `plat/arm` in my own platform port?
+Yes. Platform ports that want to be aligned with ARM development platforms (for example FVP and Juno) may use the functions/definitions in `include/plat/arm/common/` and the corresponding source files in `plat/arm/common/`. Such platforms are called "ARM standard platforms", even if they are not provided by ARM. Some of the other functions/definitions in `(include)/plat/arm/` may also be useful. This ARM platform code provides standard implementations for some of the required platform porting functions/definitions. However, using this code may require the platform port to implement additional platform porting functions/definitions. These additional functions/definitions are not documented and are subject to change without notice.
