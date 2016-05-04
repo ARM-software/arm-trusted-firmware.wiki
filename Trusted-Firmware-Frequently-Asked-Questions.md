@@ -1,9 +1,9 @@
 ## How do I update a Pull Request?
 Often it is necessary to update a Pull Request (PR) before it is merged. When you push to the source topic branch of an open PR, the PR is automatically updated with the new commits.
 
-If you need to modify existing commits in the PR, then you must use the `--force` option when pushing. You should only force push to a PR's topic branch if the existing commits (or the overall diff) do _not_ contain any review comments. This is because the previous commits, including any review comments, will become orphaned and eventually lost. If the existing commits _do_ contain review comments, then you should close the PR and create a new one with the new commits. The new PR should have a version appended to the name (e.g. "My topic v2") and you should create a link to the old PR so that reviewers can easily find previous versions of the PR, including comments. Note that comments against the PR itself, rather than commits within the PR, will be retained when force pushing to the PR's topic branch, therefore it is not necessary to create a new PR if the PR only contains these type of comments.
+If you need to modify existing commits in the PR (for example following review comments), then use the `--force` option when pushing. Any comments that apply to previous versions of the PR are retained in the PR. Sometimes it may be confusing whether comments apply to the current or a previous version of the PR, especially if there are several rounds of rework. In this case, you may be asked to close the PR and create a new one with the latest commits. The new PR should have a version appended to the name (e.g. "My topic v2") and you should create a link to the old PR so that reviewers can easily find previous versions.
 
-When the PR is finally merged, you will be given the option of deleting your topic branch. It is recommended you delete this (and any previous topics branch versions) to avoid polluting your fork with obsolete branches.
+When the PR is finally merged, you will be given the option of deleting your topic branch. It is recommended you delete this (and any previous topic branch versions) to avoid polluting your fork with obsolete branches.
 
 ## How long will my Pull Request take to merge?
 This can vary a lot, depending on:
@@ -21,7 +21,7 @@ This depends on how many concurrent Pull Requests (PRs) are being processed at t
 
 The worst case is if the TF maintainers are trying to make a release while also receiving PRs that will not be merged into the release. In this case, the PRs will be merged onto `integration`, which will temporarily diverge from the release branch. The `integration` branch will be rebased onto `master` after the release, and then `master` will be fast-forwarded to `integration` 1-2 days later. This whole process could take up 2 weeks. The TF maintainers will inform the PR owner if this is going to happen.
 
-It is OK to create a PR based on commits that are only available on `integration` or another PR, rather than `master`. There is a risk that the dependency commits will change (for example due to PR rework or integration problems). If this happens, the dependent PR will need reworking.
+It is OK to create a PR based on commits that are only available in `integration` or another PR, rather than `master`. There is a risk that the dependency commits will change (for example due to PR rework or integration problems). If this happens, the dependent PR will need reworking.
 
 ## What are these strange comments in my Pull Request?
 For example, comments like "Can one of the admins verify this patch?" or "test this please"). These are associated with ARM's Continuous Integration infrastructure and can be safely ignored. Those who are curious can see the documentation for [this Jenkins plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitHub+pull+request+builder+plugin) for more details.

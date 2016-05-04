@@ -5,12 +5,10 @@ ARM licensees may contact ARM directly via their partner managers or support@arm
 In some cases it may be necessary to contact key TF people directly (for example, when other channels are not working). These key people are listed below.
 
 ## Maintainers
-The TF maintainers are:
+The TF maintainer is:
 *   Dan Handley (dan.handley@arm.com, [danh-arm](https://github.com/danh-arm))
-*   Achin Gupta (achin.gupta@arm.com, [achingupta](https://github.com/achingupta))
-*   Andrew Thoelke (andrew.thoelke@arm.com, [athoelke](https://github.com/athoelke))
 
-While all TF contributions are merged by the above maintainers, some parts are effectively sub-maintained by others. These sub-maintainers are the primary contacts for issues within their corresponding areas.
+While all TF contributions are merged by the above maintainer, some parts are effectively sub-maintained by others. These sub-maintainers are the primary contacts for issues within their corresponding areas.
 
 ## OPTEE sub-maintainer
 Jens Wiklander (jens.wiklander@linaro.org, [jenswi-linaro](https://github.com/jenswi-linaro))
@@ -35,6 +33,19 @@ Yidi Lin (林以廸, yidi.lin@mediatek.com, [mtk09422](https://github.com/mtk094
 
 Files:
 *   plat/mediatek/*
+
+## RockChip platform port sub-maintainer
+Tony Xie (tony.xie@rock-chips.com)
+
+Files:
+*   plat/rockchip/*
+
+## Xilinx platform port sub-maintainer
+Sören Brinkmann (soren.brinkmann@xilinx.com, [sorenb-xlnx](https://github.com/sorenb-xlnx))
+
+Files:
+*   docs/plat/xilinx-zynqmp.md
+*   plat/xilinx/*
 
 
 [GitHub issue tracker]:  https://github.com/ARM-software/tf-issues/issues
