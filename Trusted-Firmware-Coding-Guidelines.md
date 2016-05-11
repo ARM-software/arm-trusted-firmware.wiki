@@ -22,10 +22,12 @@ Although TF currently only supports AArch64 platforms, it is desirable for the c
 *   Where possible, use the built-in "C" data types for variable storage (for example, `char`, `int`, `long long`, ...) instead of the standard "C99" types. Most code is typically only concerned about the minimum size of the data stored, which the built-in "C" types guarantee.
 *   Avoid using the exact-size standard "C99" types in general (for example, `uint16_t`, `uint32_t`, `uint64_t`, ...) since they can prevent the compiler from making optimizations. There are legitimate uses for them, for example to represent data of a known structure. When using them in struct definitions, consider how padding in the struct will work across architectures. For example, extra padding may be introduced in AArch32 systems if a struct member crosses a 32-bit boundary.
 *   Use `int` as the default integer type - it's likely to be the fastest on all systems. Also this can be assumed to be 32-bit, as a consequence of the Procedure Call Standard for the ARM Architecture.
-*   Avoid use of `short` as this may end up being slower than `int` in some systems. If you need the variable to be exactly 16-bit, use `int16_t` (or `uint16_t`).
+*   Avoid use of `short` as this may end up being slower than `int` in some systems. If you need the variable to be exactly 16-bit, use `int16_t` or `uint16_t`.
 *   Avoid use of `long`. This is guaranteed to be at least 32-bit but given that `int` is 32-bit on ARM platforms, there is no use for it. For integers at least 64-bit, use `long long`.
-*   Use `char` for storing text. Use `int8_t` or `uint8_t` for storing other 8-bit data.
-*   Avoid unsigned integers for ordinary variables (for example, counts, indices, sizes, ...). C implicitly converts signed and unsigned integers between each other, which can lead to unexpected results when comparing signed and unsigned integers. It's usually better to use signed integers combined with assertions to ensure correctness. Only use unsigned integers when the extra bit of range is important (for example, a bitmask that may use bits 0-31).
+*   Use `char` for storing text. Use `uint8_t` for storing other 8-bit data.
+*   Avoid unsigned integers for ordinary variables (for example, counts, indices, sizes, ...). C implicitly converts signed and unsigned integers between each other, which can lead to unexpected results when comparing signed and unsigned integers. It's usually better to use signed integers combined with assertions to ensure correctness. However, there are legitimage uses for unsigned integers, for example:
+    *   When the extra bit of range is important (for example, a bitmask that uses bits 0-31).
+    *   To store data of a non-specific type (for example, buffers or register contents). This kind of data may later need converting to a more specific type, and in general it's safer to convert from an unsigned type to a signed type than the other way around, to avoid potential sign extension problems.
 *   For pointer types:
     *   If an argument in a function declaration is pointing to a known type, then simply use a pointer to that type (for example, `struct my_struct *`).
     *   If a variable, including an argument in a function declaration, is pointing to a general memory mapped address, an array of pointers or other structure likely to require pointer arithmetic, use `uintptr_t`. This will reduce the amount of casting required in the code. Avoid using `unsigned long` or `unsigned long long` for this purpose; it may work but is less portable.
@@ -33,19 +35,19 @@ Although TF currently only supports AArch64 platforms, it is desirable for the c
     *   Use `ptrdiff_t` to compare the difference between 2 pointers.
 *   Use `size_t` when storing `sizeof()` something.
 *   (Rarely) use `ssize_t` when returning `sizeof()` or error from a function.
-*   Use `register_t` when it's important to store the contents of a register in its native size (32-bit in AArch32 and 64-bit in AArch64). This is not a standard "C99" type but is widely available in stdlib implementations, including the FreeBSD version included in the TF codebase. Where possible, cast the variable to a more appropriate type before interpreting the data. In some cases it may be necessary for a variable to be both unsigned and in the native register size of the platform (for example, a bitmask with an architecture dependent size); use `u_register_t` for this purpose.
+*   Use `u_register_t` when it's important to store the contents of a register in its native size (32-bit in AArch32 and 64-bit in AArch64). This is not a standard "C99" type but is widely available in stdlib implementations, including the FreeBSD version included in the TF codebase. Where possible, cast the variable to a more appropriate type before interpreting the data.
     For example, the following struct in `bl_common.h` could use this type to minimize the storage required for the set of registers:
 
     ```
     typedef struct aapcs64_params {
-        register_t arg0;
-        register_t arg1;
-        register_t arg2;
-        register_t arg3;
-        register_t arg4;
-        register_t arg5;
-        register_t arg6;
-        register_t arg7;
+        u_register_t arg0;
+        u_register_t arg1;
+        u_register_t arg2;
+        u_register_t arg3;
+        u_register_t arg4;
+        u_register_t arg5;
+        u_register_t arg6;
+        u_register_t arg7;
     } aapcs64_params_t;
     ```
     If some code wants to operate on `arg0` and knows that it represents a 32-bit unsigned integer on all systems, cast it to `unsigned int`.
