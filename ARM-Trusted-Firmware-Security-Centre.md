@@ -51,7 +51,9 @@ source code and in any published security advisory.
 
 ## Security Advisories
 
-(None)
+| ID   | Title |
+| :--- | :---  |
+| [[TFV-1|ARM-Trusted-Firmware-Security-Advisory-TFV-1]] | Malformed Firmware Update SMC can result in copy of unexpectedly large data into secure memory |
 
 
 [GitHub issue tracker]:  https://github.com/ARM-software/tf-issues/issues
