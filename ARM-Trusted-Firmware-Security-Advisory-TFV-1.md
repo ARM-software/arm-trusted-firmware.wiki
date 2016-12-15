@@ -5,7 +5,7 @@
 | Versions Affected | v1.2 and v1.3 (since https://github.com/ARM-software/arm-trusted-firmware/commit/48bfb88) |
 | Configurations Affected | Platforms that use AArch64 BL1 plus untrusted normal world firmware update code executing before BL31 |
 | Impact | Copy of unexpectedly large data into the free secure memory reported by BL1 platform code |
-| Fix Version | ARM-Software/ARM-Trusted-Firmware#783 |
+| Fix Version | https://github.com/ARM-software/arm-trusted-firmware/pull/783 |
 | Credit | IOActive |
 
 Generic Trusted Firmware (TF) BL1 code contains an SMC interface that is briefly
