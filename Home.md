@@ -8,6 +8,7 @@ Contents:
 *   [Coding Guidelines](ARM-Trusted-Firmware-Coding-Guidelines)
 *   [Image Terminology](ARM-Trusted-Firmware-Image-Terminology)
 *   [FAQs](ARM-Trusted-Firmware-Frequently-Asked-Questions)
+*   [PSCI Performance on Juno](ARM-Trusted-Firmware-PSCI-Performance-on-Juno)
 *   [Contacts](ARM-Trusted-Firmware-Contacts)
 
 
