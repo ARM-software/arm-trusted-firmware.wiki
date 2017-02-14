@@ -7,22 +7,32 @@ operations in the ARM Trusted Firmware (TF) Power State Coordination Interface
 Method
 ------
 
-We used the Juno R1 platform and upstream [master as of 31/01/2017](
-https://github.com/ARM-software/arm-trusted-firmware/tree/c38b36d). 
+We used the [Juno R1 platform] for these tests, which has 4 x Cortex-A53 and
+2 x Cortex-A57 clusters running at the following frequencies:
 
-The platform was built using the `ENABLE_RUNTIME_INSTRUMENTATION` option
+| Domain        | Frequency (MHz)  |
+| ------------- | ---------------- |
+| Cortex-A57    | 900 (nominal)    |
+| Cortex-A53    | 650 (underdrive) |
+| AXI subsystem | 533              |
 
-e.g.
+Juno supports CPU, cluster and system power down states, corresponding to power
+levels 0, 1 and 2 respectively. It does not support any retention states.
+
+We used the upstream [TF master as of 31/01/2017], building the platform using
+the `ENABLE_RUNTIME_INSTRUMENTATION` option:
 
     make PLAT=juno ENABLE_RUNTIME_INSTRUMENTATION=1 \
         SCP_BL2=<path/to/scp-fw.bin>                \
         BL33=<path/to/test-fw.bin>                  \
         all fip
 
-The tests were based on an ARM-internal test framework. The release build of
+When using the debug build of TF, there was no noticeable difference in the
+results.
+        
+The tests are based on an ARM-internal test framework. The release build of
 this framework was used because the results in the debug build became skewed;
-the console output prevented some of the tests from executing in parallel. When
-using the debug build of TF, there was no noticeable difference in the results.
+the console output prevented some of the tests from executing in parallel.
 
 The tests consist of both parallel and sequential tests, which are broadly
 described as follows:
@@ -57,10 +67,12 @@ This corresponds to:
 
 Note there is very little variance observed in the values given (~1us), although
 the values for each CPU are sometimes interchanged, depending on the order in 
-which locks are acquired.
+which locks are acquired. Also, there is very little variance observed between
+executing the tests sequentially in a single boot or rebooting between tests.
 
 Given that runtime instrumentation using PMF is invasive, there is a small
-(unquantified) overhead on the results.
+(unquantified) overhead on the results. PMF uses the generic counter for
+timestamps, which runs at 50MHz on Juno.
 
 
 Results and Commentary
@@ -102,12 +114,18 @@ cluster (1MB).
 |   4 |              29 |             15 |                    7 |
 |   5 |              21 |             15 |                    8 |
 
+There is no lock contention in TF generic code at power level 0 but the large
+variance in PSCI_ENTRY times across CPUs is due to lock contention in Juno
+platform code. The platform lock is used to mediate access to a single SCP
+communication channel. This is compounded by the SCP firmware waiting for each
+AP CPU to enter WFI before making the channel available to other CPUs, which
+effectively serializes the SCP power down commands from all CPUs.
+
+On platforms with a more efficient CPU power down mechanism, it should be
+possible to make the PSCI_ENTRY times smaller and consistent.
+
 The PSCI_EXIT times are consistent across all CPUs because TF does not require
 locks at power level 0.
-
-The large variance in PSCI_ENTRY times across CPUs is currently unexplained.
-This result is unexpected since there should be no lock contention in TF at
-power level 0. This may be an issue in the test code rather than TF. 
 
 The CFLUSH_OVERHEAD times for all CPUs are small and consistent since only the
 cache associated with power level 0 is flushed (L1).
@@ -124,17 +142,18 @@ cache associated with power level 0 is flushed (L1).
 |   4 |             195 |             22 |                  180 |
 |   5 |              21 |             17 |                    6 |
 
-The CLUSH_OVERHEAD time for all non-lead CPUs is large because each CPU_SUSPEND
-in the non-lead cluster powers down the entire cluster at the same time,
-requiring both L1 and L2 cache flush.
-
-The PSCI_ENTRY and CFLUSH_OVERHEAD times for CPU 5 are low because lead CPU 4
-continues to run while CPU 5 is suspended. Hence CPU 5 only powers down to
-level 0, which only requires L1 cache flush.
+The CLUSH_OVERHEAD times for lead CPU 4 and all CPUs in the non-lead cluster
+are large because all other CPUs in the cluster are powered down during the
+test. The CPU_SUSPEND call powers down to the cluster level, requiring a flush
+of both L1 and L2 caches.
 
 The CFLUSH_OVERHEAD time for CPU 4 is a lot larger than those for the little
 CPUs because the L2 cache size for the big cluster is lot larger (2MB) compared
 to the little cluster (1MB).
+
+The PSCI_ENTRY and CFLUSH_OVERHEAD times for CPU 5 are low because lead CPU 4
+continues to run while CPU 5 is suspended. Hence CPU 5 only powers down to
+level 0, which only requires L1 cache flush.
 
 
 ### CPU_SUSPEND to power level 0 on all CPUs in sequence
@@ -164,7 +183,7 @@ on power on (for example, no need to enter CCI coherency)
 
 The test sequence here is as follows:
 
-1.  Call CPU_ON and CPU_OFF on each non-lead core in sequence.
+1.  Call CPU_ON and CPU_OFF on each non-lead CPU in sequence.
 2.  Program wake up timer and suspend the lead CPU to the deepest power level.
 3.  Call CPU_ON on non-lead CPU to get the timestamps from each CPU.
 
@@ -180,7 +199,7 @@ The test sequence here is as follows:
 
 The CFLUSH_OVERHEAD times for all little CPUs are large because all other CPUs
 in that cluster are powerered down during the test. The CPU_OFF call powers
-down to the cluster level, causing a flush of both L1 and L2 caches.
+down to the cluster level, requiring a flush of both L1 and L2 caches.
 
 The PSCI_ENTRY and CFLUSH_OVERHEAD times for CPU 5 are small because lead CPU 4
 is running and CPU 5 only powers down to level 0, which only requires an L1
@@ -216,3 +235,7 @@ performance.
 
 We suspect the time for lead CPU 4 is shorter than CPU 5 due to subtle cache
 effects, given that these measurements are at the nano-second level.
+
+
+[Juno R1 platform]:           https://www.arm.com/files/pdf/Juno_r1_ARM_Dev_datasheet.pdf
+[TF master as of 31/01/2017]: https://github.com/ARM-software/arm-trusted-firmware/tree/c38b36d
