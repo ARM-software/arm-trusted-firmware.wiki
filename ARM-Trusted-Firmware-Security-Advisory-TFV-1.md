@@ -110,7 +110,7 @@ of the code:
     large copy of data into secure memory.
 
 If the platform's implementation of `bl1_plat_mem_check()` is correct then it
-should prevent the above 2 vulnerabilities from being exploited. However, the
+may help prevent the above 2 vulnerabilities from being exploited. However, the
 ARM platform version of this function contains a similar vulnerability:
 
 *   Line 88 of `plat/arm/common/arm_bl1_fwu.c` in function of
