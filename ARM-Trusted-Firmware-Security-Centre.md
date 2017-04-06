@@ -55,5 +55,6 @@ source code and in any published security advisory.
 | :--- | :---  |
 | [[TFV-1|ARM-Trusted-Firmware-Security-Advisory-TFV-1]] | Malformed Firmware Update SMC can result in copy of unexpectedly large data into secure memory |
 | [[TFV-2|ARM-Trusted-Firmware-Security-Advisory-TFV-2]] | Enabled secure self-hosted invasive debug interface can allow normal world to panic secure world |
+| [[TFV-3|ARM-Trusted-Firmware-Security-Advisory-TFV-3]] | RO memory is always executable at AArch64 Secure EL1 |
 
 [GitHub issue tracker]:  https://github.com/ARM-software/tf-issues/issues
