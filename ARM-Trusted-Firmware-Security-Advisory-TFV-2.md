@@ -12,8 +12,8 @@ The `MDCR_EL3.SDD` bit controls AArch64 secure self-hosted invasive debug
 enablement. By default, the BL1 and BL31 images of the current version of ARM
 Trusted Firmware (TF) unconditionally assign this bit to `0` in the early
 entrypoint code, which enables debug exceptions from the secure world. This
-can be seen in the implementation of the [`el3_arch_init_common` macro]
-[AArch64 el3_arch_init_common]. Given that TF does not currently contain support
+can be seen in the implementation of the [`el3_arch_init_common` macro][
+AArch64 el3_arch_init_common]. Given that TF does not currently contain support
 for this feature (for example, by saving and restoring the appropriate debug
 registers), this may allow a normal world attacker to induce a panic in the
 secure world.
@@ -38,8 +38,8 @@ However, given that TF contains no support for handling debug exceptions, the
 from AArch32 Secure EL1.
 
 Finally, this also issue applies to AArch32 platforms that use the TF SP_MIN
-image or integrate the [AArch32 equivalent of the `el3_arch_init_common` macro]
-[AArch32 el3_arch_init_common]. Here the affected bits are `SDCR.SPD`, which
+image or integrate the [AArch32 equivalent of the `el3_arch_init_common` macro][
+AArch32 el3_arch_init_common]. Here the affected bits are `SDCR.SPD`, which
 should also be assigned to `10` instead of `00`.
 
 
