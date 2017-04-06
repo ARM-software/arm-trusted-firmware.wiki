@@ -1,6 +1,6 @@
 | Title | Malformed Firmware Update SMC can result in copy of unexpectedly large data into secure memory |
 | :--- | :--- |
-| CVE ID | Pending |
+| CVE ID | CVE-2016-10319 |
 | Date | 18 Oct 2016 |
 | Versions Affected | v1.2 and v1.3 (since https://github.com/ARM-software/arm-trusted-firmware/commit/48bfb88) |
 | Configurations Affected | Platforms that use AArch64 BL1 plus untrusted normal world firmware update code executing before BL31 |
