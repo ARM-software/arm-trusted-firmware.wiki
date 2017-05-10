@@ -5,7 +5,7 @@
 | Versions Affected       | v1.3 (since [Pull Request 662]) |
 | Configurations Affected | AArch64 BL2, TSP or other users of xlat_tables library executing at AArch64 Secure EL1 |
 | Impact                  | Unexpected Privilege Escalation |
-| Fix Version             | 14 Apr 2017 (Estimated) |
+| Fix Version             | Since [Pull Request 924] (not yet versioned) |
 | Credit                  | ARM |
 
 The translation table library in ARM Trusted Firmware (TF) (under
@@ -67,8 +67,6 @@ The vulnerability is mitigated by the following factors:
     `SCR_EL3.SIF` bit. See the `el3_arch_init_common` macro in
     `el3_common_macros.S`.
 
-A fix will be applied to the public upstream code as soon as it is ready (see
-"Fix Version" above for estimate).
-
 
 [Pull Request 662]: https://github.com/ARM-software/arm-trusted-firmware/pull/662
+[Pull Request 924]: https://github.com/ARM-software/arm-trusted-firmware/pull/924
