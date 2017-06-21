@@ -9,7 +9,6 @@ Contents:
 *   [Image Terminology](ARM-Trusted-Firmware-Image-Terminology)
 *   [FAQs](ARM-Trusted-Firmware-Frequently-Asked-Questions)
 *   [PSCI Performance on Juno](ARM-Trusted-Firmware-PSCI-Performance-on-Juno)
-*   [Contacts](ARM-Trusted-Firmware-Contacts)
 
 
 [GitHub issue tracker]:  https://github.com/ARM-software/tf-issues/issues
