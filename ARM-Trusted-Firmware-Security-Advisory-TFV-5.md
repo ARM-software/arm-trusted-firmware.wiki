@@ -5,7 +5,7 @@
 | Versions Affected       | All, up to and including v1.4 |
 | Configurations Affected | All |
 | Impact                  | Leakage of sensitive secure world timing information |
-| Fix Version             | Target is 09 Oct 2017 |
+| Fix Version             | [Pull Request 1127] (merged on 18 October 2017) |
 | Credit                  | Arm |
 
 The `PMCR_EL0` (Performance Monitors Control Register) provides details of the
@@ -27,3 +27,5 @@ default values in the secure context.
 
 The same issue exists for the equivalent AArch32 register, `PMCR`, except that
 here `PMCR_EL0.DP` architecturally resets to zero.
+
+[Pull Request 1127]: https://github.com/ARM-software/arm-trusted-firmware/pull/1127
