@@ -1,11 +1,11 @@
 | Title                   | Arm Trusted Firmware exposure to speculative processor vulnerabilities using cache timing side-channels  |
 | :---                    | :--- |
 | CVE ID                  | CVE-2017-5753 / CVE-2017-5715 / CVE-2017-5754 |
-| Date                    | 03 Jan 2018 (Updated 11 Jan 2018) |
+| Date                    | 03 Jan 2018 (Updated 11 and 18 Jan 2018) |
 | Versions Affected       | All, up to and including v1.4 |
 | Configurations Affected | All |
 | Impact                  | Leakage of secure world data to normal world |
-| Fix Version             | [Pull Request 1214] |
+| Fix Version             | [Pull Request 1214] and [Pull Request 1228] |
 | Credit                  | Google / Arm |
 
 This security advisory describes the current understanding of the Arm
@@ -52,8 +52,8 @@ reasonable comparison. The results were as follows:
 | PSCI_VERSION with "BPIALL at AArch32 Secure-EL1" | 1227 |
 
 We are investigating the specification and implementation of a more optimised
-"branch predictor invalidation SMC" that will not incur the normal overhead of
-an SMC, for example by having minimal general purpose register saving/restoring.
+"Variant 2 workaround SMC" that will not incur the normal overhead of an SMC,
+for example by having minimal general purpose register saving/restoring.
 This SMC will be discoverable by the normal world.
 
 Note that if other privileged software, for example a Rich OS kernel,
@@ -71,16 +71,16 @@ compile time if they do not require them.
 
 For vulnerable AArch32-only CPUs (for example Cortex-A8, Cortex-A9 and
 Cortex-A17), the `BPIALL` instruction should be used as early as possible on
-entry into the secure world. On these systems, the monitor and secure-SVC code
-is typically tightly integrated, for example as part of a Trusted OS. Therefore
-such a workaround should be provided by vendors of that software and is outside
-the scope of TF. However, an example implementation in the minimal AArch32
-Secure Payload, SP_MIN, will follow in a separate PR.
+entry into the secure world. Note that the `BPIALL` instruction is not
+effective at invalidating the branch predictor on Cortex-A15. For that CPU,
+set `ACTLR[0]` to 1 during early processor initialization, and invalidate the
+branch predictor by performing an `ICIALLU` instruction.
 
-Note that the `BPIALL` instruction is not effective in invalidating the branch
-predictor on Cortex-A15. For that CPU, set `ACTLR[0]` to 1 during early
-processor initialisation, and invalidate the branch predictor by performing an
-`ICIALLU` instruction.
+On AArch32 EL3 systems, the monitor and secure-SVC code is typically tightly
+integrated, for example as part of a Trusted OS. Therefore any Variant 2
+workaround should be provided by vendors of that software and is outside
+the scope of TF. However, an example implementation in the minimal AArch32
+Secure Payload, SP_MIN is provided in [Pull Request 1228].
 
 Other Arm CPUs are not vulnerable to this or other variants. This includes
 Cortex-A53, Cortex-A55, Cortex-A32, Cortex-A7 and Cortex-A5.
@@ -100,3 +100,4 @@ Secure-EL0 applications.
 The only Arm CPU vulnerable to this variant is Cortex-A75.
 
 [Pull Request 1214]: https://github.com/ARM-software/arm-trusted-firmware/pull/1214
+[Pull Request 1228]: https://github.com/ARM-software/arm-trusted-firmware/pull/1228
