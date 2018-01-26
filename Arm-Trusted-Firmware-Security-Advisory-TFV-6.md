@@ -1,73 +1,86 @@
 | Title                   | Arm Trusted Firmware exposure to speculative processor vulnerabilities using cache timing side-channels  |
 | :---                    | :--- |
-| CVE ID                  | CVE-2017-5753 / CVE-2017-5715 / CVE-2017-5754 |
-| Date                    | 03 Jan 2018 (Updated 11 and 18 Jan 2018) |
+| CVE ID                  | [CVE-2017-5753] / [CVE-2017-5715] / [CVE-2017-5754] |
+| Date                    | 03 Jan 2018 (Updated 11, 18 and 26 Jan 2018) |
 | Versions Affected       | All, up to and including v1.4 |
 | Configurations Affected | All |
 | Impact                  | Leakage of secure world data to normal world |
-| Fix Version             | [Pull Request 1214] and [Pull Request 1228] |
+| Fix Version             | [Pull Request 1214], [Pull Request 1228] and [Pull Request 1240]|
 | Credit                  | Google / Arm |
 
 This security advisory describes the current understanding of the Arm
 Trusted Firmware (TF) exposure to the speculative processor vulnerabilities
-identified by [Google Project Zero](https://googleprojectzero.blogspot.co.uk/).
-To understand the background and wider impact of these vulnerabilities on
-Arm systems, please refer to the
-[Arm Processor Security Update](http://www.arm.com/security-update).
+identified by [Google Project Zero]. To understand the background and wider
+impact of these vulnerabilities on Arm systems, please refer to the
+[Arm Processor Security Update].
 
 
-### Variant 1 ([CVE-2017-5753](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5753))
+### Variant 1 ([CVE-2017-5753])
 
 At the time of writing, no vulnerable patterns have been observed in
 upstream TF code, therefore no workarounds have been applied or are planned.
 
 
-### Variant 2 ([CVE-2017-5715](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5715))
+### Variant 2 ([CVE-2017-5715])
 
 Where possible on vulnerable CPUs, Arm recommends invalidating the branch
 predictor as early as possible on entry into the secure world, before any
 branch instruction is executed. There are a number of implementation defined
 ways to achieve this.
 
-For Cortex-A57 and Cortex-A72 CPUs, [Pull Request 1214] invalidates the branch
-predictor when entering EL3 by disabling and re-enabling the MMU.
+For Cortex-A57 and Cortex-A72 CPUs, the Pull Requests (PRs) in this advisory
+invalidate the branch predictor when entering EL3 by disabling and re-enabling
+the MMU.
 
-For Cortex-A73 and Cortex-A75 CPUs, [Pull Request 1214] invalidates the branch
-predictor when entering EL3 by temporarily dropping into AArch32 Secure-EL1
-and executing the `BPIALL` instruction. This workaround is signifiantly more
-complex than the "MMU disable/enable" workaround. The latter is not effective
-at invalidating the branch predictor on Cortex-A73/Cortex-A75.
-
-On Juno R1 we measured the time spent in the secure world servicing a
-`PSCI_VERSION` SMC using the above 2 workarounds on Cortex-A57. Although the
-`BPIALL` instruction is not effective in invalidating the branch predictor on
-Cortex-A57, the drop into Secure-EL1 with MMU disabled that this workaround
-entails effectively does invalidate the branch predictor. Hence this is a
-reasonable comparison. The results were as follows:
-
-| Test | Time (ns) |
-| :--- | :--- |
-| PSCI_VERSION baseline | 515 |
-| PSCI_VERSION with "MMU disable/enable" | 910 |
-| PSCI_VERSION with "BPIALL at AArch32 Secure-EL1" | 1227 |
-
-We are investigating the specification and implementation of a more optimised
-"Variant 2 workaround SMC" that will not incur the normal overhead of an SMC,
-for example by having minimal general purpose register saving/restoring.
-This SMC will be discoverable by the normal world.
+For Cortex-A73 and Cortex-A75 CPUs, the PRs in this advisory invalidate the
+branch predictor when entering EL3 by temporarily dropping into AArch32
+Secure-EL1 and executing the `BPIALL` instruction. This workaround is
+signifiantly more complex than the "MMU disable/enable" workaround. The latter
+is not effective at invalidating the branch predictor on Cortex-A73/Cortex-A75.
 
 Note that if other privileged software, for example a Rich OS kernel,
 implements its own branch predictor invalidation during context switch by
 issuing an SMC (to execute firmware branch predictor invalidation), then there
-is a dependency on this PR being deployed in order for those workarounds to
-work. If that other privileged software uses the "MMU disable/enable"
-workaround directly, there is no such dependency. Therefore we expect that
-workaround to be used where possible.
+is a dependency on the PRs in this advisory being deployed in order for those
+workarounds to work. If that other privileged software is able to workaround
+the vulnerability locally (for example by implementing "MMU disable/enable"
+itself), there is no such dependency.
+
+[Pull Request 1240] optimises the earlier fixes by implementing a specified
+[CVE-2017-5715] workaround SMC (`SMCCC_ARCH_WORKAROUND_1`) for use by normal
+world privileged software. This is more efficient than calling an arbitrary
+SMC (for example `PSCI_VERSION`). Details of `SMCCC_ARCH_WORKAROUND_1` can be
+found in the [CVE-2017-5715 mitigation specification]. The specification and
+implementation also enable the normal world to discover the presence of this
+firmware service.
+
+On Juno R1 we measured the round trip latency for both the `PSCI_VERSION` and
+`SMCCC_ARCH_WORKAROUND_1` SMCs on Cortex-A57, using both the
+"MMU disable/enable" and "BPIALL at AArch32 Secure-EL1" workarounds described
+above. This includes the time spent in test code conforming to the SMC Calling
+Convention (SMCCC) from AArch64. For the `SMCCC_ARCH_WORKAROUND_1` cases, the
+test code uses SMCCC v1.1, which reduces the number of general purpose registers
+it needs to save/restore. Although the `BPIALL` instruction is not effective at
+invalidating the branch predictor on Cortex-A57, the drop into Secure-EL1 with
+MMU disabled that this workaround entails effectively does invalidate the
+branch predictor. Hence this is a reasonable comparison. 
+
+The results were as follows:
+
+| Test | Time (ns) |
+| :--- | :--- |
+| PSCI_VERSION baseline (without PRs in this advisory) | 515 |
+| PSCI_VERSION baseline (with PRs in this advisory) | 527 |
+| PSCI_VERSION with "MMU disable/enable" | 930 |
+| SMCCC_ARCH_WORKAROUND_1 with "MMU disable/enable" | 386 |
+| PSCI_VERSION with "BPIALL at AArch32 Secure-EL1" | 1276 |
+| SMCCC_ARCH_WORKAROUND_1 with "BPIALL at AArch32 Secure-EL1" | 770 |
 
 Due to the high severity and wide applicability of this issue, the above
 workarounds are enabled by default (on vulnerable CPUs only), despite some
 performance and code size overhead. Platforms can choose to disable them at
-compile time if they do not require them.
+compile time if they do not require them. [Pull Request 1240] disables the
+workarounds for unaffected upstream platforms.
 
 For vulnerable AArch32-only CPUs (for example Cortex-A8, Cortex-A9 and
 Cortex-A17), the `BPIALL` instruction should be used as early as possible on
@@ -99,5 +112,13 @@ Secure-EL0 applications.
 
 The only Arm CPU vulnerable to this variant is Cortex-A75.
 
+
+[Google Project Zero]: https://googleprojectzero.blogspot.co.uk/2018/01/reading-privileged-memory-with-side.html
+[Arm Processor Security Update]: http://www.arm.com/security-update
+[CVE-2017-5753]: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5753
+[CVE-2017-5715]: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5715
+[CVE-2017-5754]: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5754
 [Pull Request 1214]: https://github.com/ARM-software/arm-trusted-firmware/pull/1214
 [Pull Request 1228]: https://github.com/ARM-software/arm-trusted-firmware/pull/1228
+[Pull Request 1240]: https://github.com/ARM-software/arm-trusted-firmware/pull/1240
+[CVE-2017-5715 mitigation specification]: https://developer.arm.com/-/media/developer/pdf/ARM%20DEN%200070A%20Firmware%20interfaces%20for%20mitigating%20CVE-2017-5715_V1.0.pdf
