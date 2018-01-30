@@ -84,7 +84,7 @@ workarounds for unaffected upstream platforms.
 
 For vulnerable AArch32-only CPUs (for example Cortex-A8, Cortex-A9 and
 Cortex-A17), the `BPIALL` instruction should be used as early as possible on
-entry into the secure world. For Cortex-A8, also set `ACTRL[6]` to 1 during
+entry into the secure world. For Cortex-A8, also set `ACTLR[6]` to 1 during
 early processor initialization. Note that the `BPIALL` instruction is not
 effective at invalidating the branch predictor on Cortex-A15. For that CPU,
 set `ACTLR[0]` to 1 during early processor initialization, and invalidate the
