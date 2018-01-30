@@ -1,7 +1,7 @@
 | Title                   | Arm Trusted Firmware exposure to speculative processor vulnerabilities using cache timing side-channels  |
 | :---                    | :--- |
 | CVE ID                  | [CVE-2017-5753] / [CVE-2017-5715] / [CVE-2017-5754] |
-| Date                    | 03 Jan 2018 (Updated 11, 18 and 26 Jan 2018) |
+| Date                    | 03 Jan 2018 (Updated 11, 18, 26 and 30 Jan 2018) |
 | Versions Affected       | All, up to and including v1.4 |
 | Configurations Affected | All |
 | Impact                  | Leakage of secure world data to normal world |
@@ -84,7 +84,8 @@ workarounds for unaffected upstream platforms.
 
 For vulnerable AArch32-only CPUs (for example Cortex-A8, Cortex-A9 and
 Cortex-A17), the `BPIALL` instruction should be used as early as possible on
-entry into the secure world. Note that the `BPIALL` instruction is not
+entry into the secure world. For Cortex-A8, also set `ACTRL[6]` to 1 during
+early processor initialization. Note that the `BPIALL` instruction is not
 effective at invalidating the branch predictor on Cortex-A15. For that CPU,
 set `ACTLR[0]` to 1 during early processor initialization, and invalidate the
 branch predictor by performing an `ICIALLU` instruction.
@@ -101,7 +102,7 @@ Cortex-A53, Cortex-A55, Cortex-A32, Cortex-A7 and Cortex-A5.
 For more information about non-Arm CPUs, please contact the CPU vendor.
 
 
-### Variant 3 ([CVE-2017-5754](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5754))
+### Variant 3 ([CVE-2017-5754])
 
 This variant is only exploitable between Exception Levels within the same
 translation regime, for example between EL0 and EL1, therefore this variant
