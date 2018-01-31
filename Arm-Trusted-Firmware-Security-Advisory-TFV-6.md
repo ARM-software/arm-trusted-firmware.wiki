@@ -122,4 +122,4 @@ The only Arm CPU vulnerable to this variant is Cortex-A75.
 [Pull Request 1214]: https://github.com/ARM-software/arm-trusted-firmware/pull/1214
 [Pull Request 1228]: https://github.com/ARM-software/arm-trusted-firmware/pull/1228
 [Pull Request 1240]: https://github.com/ARM-software/arm-trusted-firmware/pull/1240
-[CVE-2017-5715 mitigation specification]: https://developer.arm.com/-/media/developer/pdf/ARM%20DEN%200070A%20Firmware%20interfaces%20for%20mitigating%20CVE-2017-5715_V1.0.pdf
+[CVE-2017-5715 mitigation specification]: https://developer.arm.com/-/media/developer/pdf/ARM_DEN_0070A_Firmware_interfaces_for_mitigating_CVE-2017-5715.pdf?revision=d20d1476-b770-4739-aebe-2d3147788e3f&la=en
