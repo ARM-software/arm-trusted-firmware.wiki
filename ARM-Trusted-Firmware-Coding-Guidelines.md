@@ -11,8 +11,6 @@ For convenience, the top-level TF makefile has a `checkpatch` target, which defi
 
 *   **WARNING: line over 80 characters** : Although the codebase should generally conform to the 80 char limit, this is overly restrictive in some cases.
 
-*   **WARNING: do not add new typedefs** : The TF maintainers consider this an over restriction. However, we do have some additional guidelines on the use of typedefs (see [below](#avoid-anonymous-typedefs-of-structsenums-in-header-files)).
-
 *   **WARNING: Use of volatile is usually wrong: see [Documentation/volatile-considered-harmful.txt](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/volatile-considered-harmful.txt)** : Although this document contains some very useful information, there are several legimate uses of the volatile keyword within the TF codebase.
 
 
@@ -25,9 +23,7 @@ Although TF currently only supports AArch64 platforms, it is desirable for the c
 *   Avoid use of `short` as this may end up being slower than `int` in some systems. If you need the variable to be exactly 16-bit, use `int16_t` or `uint16_t`.
 *   Avoid use of `long`. This is guaranteed to be at least 32-bit but given that `int` is 32-bit on ARM platforms, there is no use for it. For integers at least 64-bit, use `long long`.
 *   Use `char` for storing text. Use `uint8_t` for storing other 8-bit data.
-*   Avoid unsigned integers for ordinary variables (for example, counts, indices, sizes, ...). C implicitly converts signed and unsigned integers between each other, which can lead to unexpected results when comparing signed and unsigned integers. It's usually better to use signed integers combined with assertions to ensure correctness. However, there are legitimage uses for unsigned integers, for example:
-    *   When the extra bit of range is important (for example, a bitmask that uses bits 0-31).
-    *   To store data of a non-specific type (for example, buffers or register contents). This kind of data may later need converting to a more specific type, and in general it's safer to convert from an unsigned type to a signed type than the other way around, to avoid potential sign extension problems.
+*   Use `unsigned` for integers that can never be negative (for example, counts, indices, sizes, ...). TF intends to comply with MISRA "essential type" coding rules (10.X), where signed and unsigned types are considered different essential types. Choosing the correct type will aid this. MISRA static analysers will pick up any implicit  signed/unsigned conversions that may lead to unexpected behaviour.
 *   For pointer types:
     *   If an argument in a function declaration is pointing to a known type, then simply use a pointer to that type (for example, `struct my_struct *`).
     *   If a variable, including an argument in a function declaration, is pointing to a general memory mapped address, an array of pointers or other structure likely to require pointer arithmetic, use `uintptr_t`. This will reduce the amount of casting required in the code. Avoid using `unsigned long` or `unsigned long long` for this purpose; it may work but is less portable.
@@ -36,7 +32,7 @@ Although TF currently only supports AArch64 platforms, it is desirable for the c
 *   Use `size_t` when storing `sizeof()` something.
 *   (Rarely) use `ssize_t` when returning `sizeof()` or error from a function.
 *   Use `u_register_t` when it's important to store the contents of a register in its native size (32-bit in AArch32 and 64-bit in AArch64). This is not a standard "C99" type but is widely available in stdlib implementations, including the FreeBSD version included in the TF codebase. Where possible, cast the variable to a more appropriate type before interpreting the data.
-    For example, the following struct in `bl_common.h` could use this type to minimize the storage required for the set of registers:
+    For example, the following struct in `ep_info.h` could use this type to minimize the storage required for the set of registers:
 
     ```
     typedef struct aapcs64_params {
@@ -105,7 +101,7 @@ my_struct.h:10:1: error: size of array ‘assert_my_struct_size_mismatch’ is n
 ### Using assert() to check for programming errors
 In general, each secure world TF image (BL1, BL2, BL31 and BL32) should be treated as a tightly integrated package; the image builder should be aware of and responsible for all functionality within the image, even if code within that image is provided by multiple entities. This allows us to be more aggressive in interpreting invalid state or bad function arguments as programming errors using `assert()`, including arguments passed across platform porting interfaces. This is in contrast to code in a Linux environment, which is less tightly integrated and may attempt to be more defensive by passing the error back up the call stack. 
 
-Where possible, badly written TF code should fail early using `assert()`. This helps reduce the amount of untested conditional code. These statements are not compiled into release builds. 
+Where possible, badly written TF code should fail early using `assert()`. This helps reduce the amount of untested conditional code. By default these statements are not compiled into release builds, although this can be overridden using the `ENABLE_ASSERTIONS` build flag. 
 
 Examples:
 *   Bad argument supplied to library function.
@@ -206,10 +202,10 @@ typedef struct {
 ...is better written as...
 
 ```
-typedef struct my_struct {
+struct my_struct {
         int arg1;
         int arg2;
-} my_struct_t;
+};
 ```
 
 This allows function declarations in other header files that depend on the struct/enum to forward declare the struct/enum instead of including the entire header.
@@ -229,6 +225,8 @@ struct my_struct;
 
 void my_func(struct my_struct *arg);
 ```
+
+Note that some TF definitions use both a struct/enum name _and_ a typedef name. This is discouraged for new definitions, since it makes it difficult for TF to comply with MISRA rule 8.3, which states that "All declarations of an object or function shall use the same names and type qualifiers". The Linux coding standards also discourage new typedefs and checkpatch emits a warning for this. Existing typedefs will be retained for compatibility.
 
 ## Use const data where possible
 
@@ -270,12 +268,9 @@ void main(void)
 
 This allows the linker to put the data in a read-only data section instead of a writeable data section, which may result in a smaller and faster binary. Note that this may require dependent functions (`init()` in the above example) to have `const` arguments, assuming they don't need to modify the data.
 
-## Commit message format
-[Placeholder]
-
 ## Year in copyright statements
 All files in the TF codebase start with a line like this:
 
-`Copyright (c) 2013-2016, ARM Limited and Contributors. All rights reserved.`
+`Copyright (c) 2013-2018, ARM Limited and Contributors. All rights reserved.`
 
 If a file is touched and the end year is no longer correct, it should be modified to reflect the current year. This is not strictly enforced and it is not necessary to update files solely to correct the year.
