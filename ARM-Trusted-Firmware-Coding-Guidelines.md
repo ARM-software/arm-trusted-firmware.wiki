@@ -4,14 +4,14 @@ The following sections contain TF coding guidelines. They are continually evolvi
 
 ## Linux coding style
 
-Trusted Firmware re-uses the [Linux Coding Style](https://www.kernel.org/doc/Documentation/CodingStyle). This is enforced by the checkpatch tool, which can be found in the Linux source code (for example, [here](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/scripts/checkpatch.pl
+Trusted Firmware re-uses the [Linux Coding Style](https://www.kernel.org/doc/html/latest/process/coding-style.html). This is enforced by the checkpatch tool, which can be found in the Linux source code (for example, [here](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/scripts/checkpatch.pl
 ) in Linus's tree).
 
 For convenience, the top-level TF makefile has a `checkpatch` target, which defines a set of checkpatch options used in TF. Checkpatch errors will gate upstream merging of pull requests. Checkpatch warnings will not gate merging but should be reviewed and fixed if possible. Some checkpatch warnings in the TF codebase are deliberately ignored. These include:
 
 *   **WARNING: line over 80 characters** : Although the codebase should generally conform to the 80 char limit, this is overly restrictive in some cases.
 
-*   **WARNING: Use of volatile is usually wrong: see [Documentation/volatile-considered-harmful.txt](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/volatile-considered-harmful.txt)** : Although this document contains some very useful information, there are several legimate uses of the volatile keyword within the TF codebase.
+*   **WARNING: Use of volatile is usually wrong: see [Why the “volatile” type class should not be used](https://www.kernel.org/doc/html/latest/process/volatile-considered-harmful.html)**. Although this document contains some very useful information, there are several legimate uses of the volatile keyword within the TF codebase.
 
 
 ## Use of built-in "C" and stdlib data types
