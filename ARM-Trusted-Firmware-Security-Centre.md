@@ -59,5 +59,6 @@ source code and in any published security advisory.
 | [TFV-4](ARM-Trusted-Firmware-Security-Advisory-TFV-4) | Malformed Firmware Update SMC can result in copy or authentication of unexpected data in secure memory in AArch32 state |
 | [TFV-5](ARM-Trusted-Firmware-Security-Advisory-TFV-5) | Not initializing or saving/restoring PMCR_EL0 can leak secure world timing information |
 | [TFV-6](Arm-Trusted-Firmware-Security-Advisory-TFV-6) | Arm Trusted Firmware exposure to speculative processor vulnerabilities using cache timing side-channels |
+| [TFV-7](Trusted-Firmware-A-Security-Advisory-TFV-7) | Trusted Firmware-A exposure to cache speculation vulnerability Variant 4 |
 
 [GitHub issue tracker]:  https://github.com/ARM-software/tf-issues/issues
