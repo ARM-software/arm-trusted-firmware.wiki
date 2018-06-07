@@ -1,11 +1,11 @@
 | Title                   | Trusted Firmware-A exposure to cache speculation vulnerability Variant 4 |
 | :---                    | :--- |
 | CVE ID                  | [CVE-2018-3639] |
-| Date                    | 21 May 2018 |
+| Date                    | 21 May 2018 (Updated 7 June 2018) |
 | Versions Affected       | All, up to and including v1.5 |
 | Configurations Affected | All |
 | Impact                  | Leakage of secure world data to normal world |
-| Fix Version             | [Pull Request 1392] |
+| Fix Version             | [Pull Request 1392], [Pull Request 1397] |
 | Credit                  | Google |
 
 This security advisory describes the current understanding of the Trusted
@@ -27,10 +27,10 @@ world execution. The mitigation is enabled by setting an implementation defined
 control bit to prevent the re-ordering of stores and loads.
 
 For each affected CPU type, TF-A implements one of the two following mitigation
-approaches in [Pull Request 1392]. Both approaches have a system performance
-impact, which varies for each CPU type and use-case. The mitigation code is
-enabled by default, but can be disabled at compile time for platforms that are
-unaffected or where the risk is deemed low enough.
+approaches in [Pull Request 1392] and [Pull Request 1397]. Both approaches have
+a system performance impact, which varies for each CPU type and use-case. The
+mitigation code is enabled by default, but can be disabled at compile time for
+platforms that are unaffected or where the risk is deemed low enough.
 
 Arm CPUs not mentioned below are unaffected.
 
@@ -68,10 +68,10 @@ on exit from EL3. For more information on this approach, see
 [Firmware interfaces for mitigating cache speculation vulnerabilities].
 
 This approach may be complemented by additional mitigation code in other
-software components, for example to call `SMCCC_ARCH_WORKAROUND_2`. However,
-even without any mitigation code in other software components, this approach
-will effectively permanently mitigate the entire software stack, since the
-default mitigation state for firmware-managed execution contexts is enabled.
+software components, for example code that calls `SMCCC_ARCH_WORKAROUND_2`.
+However, even without any mitigation code in other software components, this
+approach will effectively permanently mitigate the entire software stack, since
+the default mitigation state for firmware-managed execution contexts is enabled.
 
 Since the expectation in this approach is that more software executes with the
 mitigation disabled, this may result in better system performance than the
@@ -79,10 +79,10 @@ static approach for some systems or use-cases. However, for other systems or
 use-cases, this performance saving may be outweighed by the additional overhead
 of `SMCCC_ARCH_WORKAROUND_2` calls and TF-A exception handling.
 
-At the time of writing, no affected Arm CPUs use this approach. However,
-[Pull Request 1392] implements the discovery interface for
-`SMCCC_ARCH_WORKAROUND_2` so that callers can discover the dynamic approach
-is not required.
+TF-A implements this approach for the following affected CPU:
+
+*   Cortex-A76, by setting and clearing bit 16 (reserved in TRM) of
+    `CPUACTLR2_EL1` (`S3_0_C15_C1_1`).
 
 
 [Google Project Zero]: https://bugs.chromium.org/p/project-zero/issues/detail?id=1528
@@ -91,3 +91,4 @@ is not required.
 [Software Delegated Exception Interface (SDEI)]: http://infocenter.arm.com/help/topic/com.arm.doc.den0054a/ARM_DEN0054A_Software_Delegated_Exception_Interface.pdf
 [Firmware interfaces for mitigating cache speculation vulnerabilities]: https://developer.arm.com/cache-speculation-vulnerability-firmware-specification
 [Pull Request 1392]: https://github.com/ARM-software/arm-trusted-firmware/pull/1392
+[Pull Request 1397]: https://github.com/ARM-software/arm-trusted-firmware/pull/1397
