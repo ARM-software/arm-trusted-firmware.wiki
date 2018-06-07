@@ -1,11 +1,11 @@
 | Title                   | Arm Trusted Firmware exposure to speculative processor vulnerabilities using cache timing side-channels  |
 | :---                    | :--- |
 | CVE ID                  | [CVE-2017-5753] / [CVE-2017-5715] / [CVE-2017-5754] |
-| Date                    | 03 Jan 2018 (Updated 11, 18, 26 and 30 Jan 2018) |
+| Date                    | 03 Jan 2018 (Updated 11 Jan, 18 Jan, 26 Jan, 30 Jan and 07 June 2018) |
 | Versions Affected       | All, up to and including v1.4 |
 | Configurations Affected | All |
 | Impact                  | Leakage of secure world data to normal world |
-| Fix Version             | [Pull Request 1214], [Pull Request 1228] and [Pull Request 1240]|
+| Fix Version             | [Pull Request 1214], [Pull Request 1228], [Pull Request 1240] and [Pull Request 1405]|
 | Credit                  | Google / Arm |
 
 This security advisory describes the current understanding of the Arm
@@ -46,13 +46,13 @@ workarounds to work. If that other privileged software is able to workaround
 the vulnerability locally (for example by implementing "MMU disable/enable"
 itself), there is no such dependency.
 
-[Pull Request 1240] optimises the earlier fixes by implementing a specified
-[CVE-2017-5715] workaround SMC (`SMCCC_ARCH_WORKAROUND_1`) for use by normal
-world privileged software. This is more efficient than calling an arbitrary
-SMC (for example `PSCI_VERSION`). Details of `SMCCC_ARCH_WORKAROUND_1` can be
-found in the [CVE-2017-5715 mitigation specification]. The specification and
-implementation also enable the normal world to discover the presence of this
-firmware service.
+[Pull Request 1240] and [Pull Request 1405] optimise the earlier fixes by
+implementing a specified [CVE-2017-5715] workaround SMC
+(`SMCCC_ARCH_WORKAROUND_1`) for use by normal world privileged software. This
+is more efficient than calling an arbitrary SMC (for example `PSCI_VERSION`).
+Details of `SMCCC_ARCH_WORKAROUND_1` can be found in the
+[CVE-2017-5715 mitigation specification]. The specification and implementation
+also enable the normal world to discover the presence of this firmware service.
 
 On Juno R1 we measured the round trip latency for both the `PSCI_VERSION` and
 `SMCCC_ARCH_WORKAROUND_1` SMCs on Cortex-A57, using both the
@@ -97,7 +97,7 @@ the scope of TF. However, an example implementation in the minimal AArch32
 Secure Payload, SP_MIN is provided in [Pull Request 1228].
 
 Other Arm CPUs are not vulnerable to this or other variants. This includes
-Cortex-A53, Cortex-A55, Cortex-A32, Cortex-A7 and Cortex-A5.
+Cortex-A76, Cortex-A53, Cortex-A55, Cortex-A32, Cortex-A7 and Cortex-A5.
 
 For more information about non-Arm CPUs, please contact the CPU vendor.
 
@@ -122,4 +122,5 @@ The only Arm CPU vulnerable to this variant is Cortex-A75.
 [Pull Request 1214]: https://github.com/ARM-software/arm-trusted-firmware/pull/1214
 [Pull Request 1228]: https://github.com/ARM-software/arm-trusted-firmware/pull/1228
 [Pull Request 1240]: https://github.com/ARM-software/arm-trusted-firmware/pull/1240
-[CVE-2017-5715 mitigation specification]: https://developer.arm.com/-/media/developer/pdf/ARM_DEN_0070A_Firmware_interfaces_for_mitigating_CVE-2017-5715.pdf?revision=d20d1476-b770-4739-aebe-2d3147788e3f&la=en
+[Pull Request 1405]: https://github.com/ARM-software/arm-trusted-firmware/pull/1405
+[CVE-2017-5715 mitigation specification]: https://developer.arm.com/cache-speculation-vulnerability-firmware-specification
