@@ -10,6 +10,7 @@ Contents:
 *   [FAQs](ARM-Trusted-Firmware-Frequently-Asked-Questions)
 *   [PSCI Performance on Juno](ARM-Trusted-Firmware-PSCI-Performance-on-Juno)
 *   [Coverity MISRA analysis](ARM-Trusted-Firmware-Coverity-MISRA-Analysis)
+*   [TF-A Release information](TF-A-Release-information)
 
 
 [GitHub issue tracker]:  https://github.com/ARM-software/tf-issues/issues
