@@ -34,7 +34,7 @@ These are the estimated dates for the upcoming release. These may change dependi
 +=================+===========================+==============================+
 | v2.0            | 1st week of Oct '18       | 1st week of Sep '18          |
 +-----------------+---------------------------+------------------------------+
-| v2.1            | 5th week of March'19      | 1st week of Mar '19          |
+| v2.1            | 5th week of Mar '19      | 1st week of Mar '19          |
 +-----------------+---------------------------+------------------------------+
 
 Removal of Deprecated Interfaces  
