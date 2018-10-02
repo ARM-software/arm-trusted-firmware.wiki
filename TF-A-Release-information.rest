@@ -52,4 +52,4 @@ As mentioned in the `Platform compatibility policy`_, this is a live document ca
 
 *Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.*
 
-.. _Platform compatibility policy: https://github.com/ARM-software/arm-trusted-firmware/docs/platform-compatibility-policy.rst
+.. _Platform compatibility policy: https://github.com/ARM-software/arm-trusted-firmware/blob/master/docs/platform-compatibility-policy.rst
