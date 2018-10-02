@@ -12,6 +12,7 @@ This can vary a lot, depending on:
 *   The impact of the PR. For example, a PR that changes a key generic API is likely to receive much greater scrutiny than a local change to a specific platform port.
 *   How much opportunity for external review is required. For example, the TF maintainers may not wait for external review comments to merge trivial bug-fixes but may wait up to a week to merge major changes, or ones requiring feedback from specific parties.
 *   How many other topics need to be integrated and the risk of conflict between the topics.
+*   Is there a code freeze in place in preparation for the release. Please refer the [release information](https://github.com/ARM-software/arm-trusted-firmware/wiki/TF-A-Release-information) for more details.
 *   The workload of the TF maintainers.
 
 Feel free to add a comment to your PR to get an estimate of when it will be merged.
@@ -19,7 +20,7 @@ Feel free to add a comment to your PR to get an estimate of when it will be merg
 ## How long will it take for my merged Pull Request to go from `integration` to `master`?
 This depends on how many concurrent Pull Requests (PRs) are being processed at the same time. In simple cases where all potential regressions have already been tested, the delay will be less than 1 day. If the TF maintainers are trying to merge several things over the course of a few days, it might take up to a week. Typically, it will be 1-2 days.
 
-The worst case is if the TF maintainers are trying to make a release while also receiving PRs that will not be merged into the release. In this case, the PRs will be merged onto `integration`, which will temporarily diverge from the release branch. The `integration` branch will be rebased onto `master` after the release, and then `master` will be fast-forwarded to `integration` 1-2 days later. This whole process could take up 2 weeks. The TF maintainers will inform the PR owner if this is going to happen.
+The worst case is if the TF maintainers are trying to make a release while also receiving PRs that will not be merged into the release. In this case, the PRs will be merged onto `integration`, which will temporarily diverge from the release branch. The `integration` branch will be rebased onto `master` after the release, and then `master` will be fast-forwarded to `integration` 1-2 days later. This whole process could take up 4 weeks. Please refer the [release information](https://github.com/ARM-software/arm-trusted-firmware/wiki/TF-A-Release-information) for code freeze dates. The TF maintainers will inform the PR owner if this is going to happen.
 
 It is OK to create a PR based on commits that are only available in `integration` or another PR, rather than `master`. There is a risk that the dependency commits will change (for example due to PR rework or integration problems). If this happens, the dependent PR will need reworking.
 
