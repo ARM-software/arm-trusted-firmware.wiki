@@ -42,14 +42,17 @@ Removal of Deprecated Interfaces
 
 As mentioned in the `Platform compatibility policy`_, this is a live document cataloging all the deprecated interfaces in TF-A project and the Release version after which it will be removed.
 
-+-------------------+------------------+-----------------------+------------------------------------------+
-| Interface         | Deprecation Date | Removed after Release | Comments                                 |                
-+===================+==================+=======================+==========================================+
-| Legacy Console API| Jan '18          | v2.1                  | Deprecated in favour of MULTI_CONSOLE_API|
-+-------------------+------------------+-----------------------+------------------------------------------+
-
---------------
++---------------------+------------------+-----------------------+------------------------------------------+
+| Interface           | Deprecation Date | Removed after Release | Comments                                 |                
++=====================+==================+=======================+==========================================+
+| Legacy Console API  | Jan '18          | v2.1                  | Deprecated in favour of MULTI_CONSOLE_API|
++---------------------+------------------+-----------------------+------------------------------------------+
+| Weak default        |                  |                       | The default implementations are defined  |
+| plat_crash_console_*|                  |                       | `crash_console_helpers.S`_               |
+| APIs                | Oct '18          | v2.1                  |                                          |
++---------------------+------------------+-----------------------+------------------------------------------+
 
 *Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.*
 
 .. _Platform compatibility policy: https://github.com/ARM-software/arm-trusted-firmware/blob/master/docs/platform-compatibility-policy.rst
+.. _crash_console_helpers.S: https://github.com/ARM-software/arm-trusted-firmware/blob/master/plat/common/aarch64/crash_console_helpers.S
