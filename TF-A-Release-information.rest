@@ -48,8 +48,8 @@ As mentioned in the `Platform compatibility policy`_, this is a live document ca
 | Legacy Console API  | Jan '18          | v2.1                  | Deprecated in favour of MULTI_CONSOLE_API|
 +---------------------+------------------+-----------------------+------------------------------------------+
 | Weak default        |                  |                       | The default implementations are defined  |
-| plat_crash_console_*|                  |                       | `crash_console_helpers.S`_               |
-| APIs                | Oct '18          | v2.1                  |                                          |
+| plat_crash_console_*|                  |                       | `crash_console_helpers.S`_. The platforms|
+| APIs                | Oct '18          | v2.1                  | have to define the plat_crash_console_*. |              
 +---------------------+------------------+-----------------------+------------------------------------------+
 
 *Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.*
