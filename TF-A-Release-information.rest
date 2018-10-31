@@ -60,6 +60,8 @@ As mentioned in the `Platform compatibility policy`_, this is a live document ca
 | Types ``tzc_action_t`` and    | Oct '18     | v2.1    | Using logical operations such as OR in enumerations     |
 | ``tzc_region_attributes_t``   |             |         | goes against the MISRA guidelines.                      |
 +-------------------------------+-------------+---------+---------------------------------------------------------+
+| Macro ``EL_IMPLEMENTED()``    | Oct '18     | v2.1    | Deprecated in favour of ``el_implemented()``.           |
++-------------------------------+-------------+---------+---------------------------------------------------------+
 
 *Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.*
 
