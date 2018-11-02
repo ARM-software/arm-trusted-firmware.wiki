@@ -171,6 +171,19 @@ Neither libraries nor drivers should depend on platform specific code. If they r
 
 TF common code (under `common/` and `include/common/`) is code that is re-used by other generic (non-platform-specific) TF code. It is effectively internal library code.
 
+## Header guards
+
+For a header file called "some_driver.h" the style used by the Trusted Firmware is:
+
+```
+#ifndef SOME_DRIVER_H
+#define SOME_DRIVER_H
+
+...
+
+#endif /* SOME_DRIVER_H */
+```
+
 ## #include statements
 Any header files under `include/` are "system" includes and should be included using the `#include <file.h>` syntax. For new system includes directories, it may be necessary to add the directory to the existing list by adding a line like this to the platform makefile:
 
