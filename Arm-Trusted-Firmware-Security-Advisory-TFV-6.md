@@ -2,10 +2,10 @@
 | :---                    | :--- |
 | CVE ID                  | [CVE-2017-5753] / [CVE-2017-5715] / [CVE-2017-5754] |
 | Date                    | 03 Jan 2018 (Updated 11 Jan, 18 Jan, 26 Jan, 30 Jan and 07 June 2018) |
-| Versions Affected       | [CVE-2017-5715] affects all, up to and including v1.4 and [CVE-2017-5753] affects all, up to and including v2.0|
+| Versions Affected       | All, up to and including v1.4 |
 | Configurations Affected | All |
 | Impact                  | Leakage of secure world data to normal world |
-| Fix Version             | [Pull Request 1214], [Pull Request 1228], [Pull Request 1240], [Pull Request 1405] and [Pull Request 1688]|
+| Fix Version             | [Pull Request 1214], [Pull Request 1228], [Pull Request 1240] and [Pull Request 1405]|
 | Credit                  | Google / Arm |
 
 This security advisory describes the current understanding of the Arm
@@ -17,10 +17,9 @@ impact of these vulnerabilities on Arm systems, please refer to the
 
 ### Variant 1 ([CVE-2017-5753])
 
-Initial investigation found some possibly vulnerable patterns in PSCI code.
-Not all code paths in TF could be checked with current tools. [Pull Request 1688]
-adds a macro that uses the `__builtin_speculation_safe_value` function of GCC and
-clang to protect variables vulnerable under speculation.
+At the time of writing, no vulnerable patterns have been observed in
+upstream TF code, therefore no workarounds have been applied or are planned.
+
 
 ### Variant 2 ([CVE-2017-5715])
 
@@ -124,5 +123,4 @@ The only Arm CPU vulnerable to this variant is Cortex-A75.
 [Pull Request 1228]: https://github.com/ARM-software/arm-trusted-firmware/pull/1228
 [Pull Request 1240]: https://github.com/ARM-software/arm-trusted-firmware/pull/1240
 [Pull Request 1405]: https://github.com/ARM-software/arm-trusted-firmware/pull/1405
-[Pull Request 1688]: https://github.com/ARM-software/arm-trusted-firmware/pull/1688
 [CVE-2017-5715 mitigation specification]: https://developer.arm.com/cache-speculation-vulnerability-firmware-specification
