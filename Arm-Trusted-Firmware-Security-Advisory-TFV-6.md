@@ -2,7 +2,7 @@
 | :---                    | :--- |
 | CVE ID                  | [CVE-2017-5753] / [CVE-2017-5715] / [CVE-2017-5754] |
 | Date                    | 03 Jan 2018 (Updated 11 Jan, 18 Jan, 26 Jan, 30 Jan and 07 June 2018) |
-| Versions Affected       | All, up to and including v1.4 |
+| Versions Affected       | [CVE-2017-5715] affects all, up to and including v1.4 and [CVE-2017-5753] affects all, up to and including v2.0|
 | Configurations Affected | All |
 | Impact                  | Leakage of secure world data to normal world |
 | Fix Version             | [Pull Request 1214], [Pull Request 1228], [Pull Request 1240], [Pull Request 1405] and [Pull Request 1688]|
