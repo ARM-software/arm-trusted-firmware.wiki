@@ -1,6 +1,6 @@
 | Title                   | Not initializing or saving/restoring PMCR_EL0 can leak secure world timing information |
 | :---                    | :--- |
-| CVE ID                  | TBC |
+| CVE ID                  | CVE-2017-15031 |
 | Date                    | 02 Oct 2017 |
 | Versions Affected       | All, up to and including v1.4 |
 | Configurations Affected | All |
