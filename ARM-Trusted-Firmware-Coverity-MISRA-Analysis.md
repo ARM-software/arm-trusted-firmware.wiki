@@ -18,5 +18,10 @@ platforms. No fixes are done to third-party platforms, that is the
 responsibility of the maintainers. Further efforts will be done in the future in
 the form of general codebase refactoring.
 
+The following graph shows the progress of the MISRA compliance work over the
+last year and a half:
+
+[![MISRA defects graph until 2018-11-29](misra-graph-20181129.png)](misra-graph-20181129.png)
+
 [MISRA C:2012 coding guidelines]: https://www.misra.org.uk/Activities/MISRAC/tabid/160/Default.aspx
 [spreadsheet]: ./MISRA-and-TF-Analysis-v1.3.ods
