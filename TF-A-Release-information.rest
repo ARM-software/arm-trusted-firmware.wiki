@@ -62,6 +62,8 @@ As mentioned in the `Platform compatibility policy`_, this is a live document ca
 +-------------------------------+-------------+---------+---------------------------------------------------------+
 | Macro ``EL_IMPLEMENTED()``    | Oct '18     | v2.1    | Deprecated in favour of ``el_implemented()``.           |
 +-------------------------------+-------------+---------+---------------------------------------------------------+
+| ``SPM_DEPRECATED = 1``        | Dec '18     | TBD     | Deprecated in favour of the SPCI/SPRT-based SPM.        |
++-------------------------------+-------------+---------+---------------------------------------------------------+
 
 *Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.*
 
