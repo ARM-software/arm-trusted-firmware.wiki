@@ -42,10 +42,10 @@ Removal of Deprecated Interfaces
 
 As mentioned in the `Platform compatibility policy`_, this is a live document cataloging all the deprecated interfaces in TF-A project and the Release version after which it will be removed.
 
-+-------------------------------+-------------+---------+---------------------------------------------------------+
-| Interface                     | Deprecation | Removed | Comments                                                |
-|                               | Date        | after   |                                                         |
-|                               |             | Release |                                                         |
++--------------------------------+-------------+---------+---------------------------------------------------------+
+| Interface                      | Deprecation | Removed | Comments                                                |
+|                                | Date        | after   |                                                         |
+|                                |             | Release |                                                         |
 +================================+=============+=========+=========================================================+
 | Legacy Console API             | Jan '18     | v2.1    | Deprecated in favour of ``MULTI_CONSOLE_API``           |
 +--------------------------------+-------------+---------+---------------------------------------------------------+
