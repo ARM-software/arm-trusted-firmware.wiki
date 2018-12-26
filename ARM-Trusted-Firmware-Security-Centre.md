@@ -60,5 +60,6 @@ source code and in any published security advisory.
 | [TFV-5](ARM-Trusted-Firmware-Security-Advisory-TFV-5) | Not initializing or saving/restoring PMCR_EL0 can leak secure world timing information |
 | [TFV-6](Arm-Trusted-Firmware-Security-Advisory-TFV-6) | Arm Trusted Firmware exposure to speculative processor vulnerabilities using cache timing side-channels |
 | [TFV-7](Trusted-Firmware-A-Security-Advisory-TFV-7) | Trusted Firmware-A exposure to cache speculation vulnerability Variant 4 |
+| [TFV-8](Trusted-Firmware-A-Security-Advisory-TFV-8) | Not saving x0 to x3 registers can leak information from one Normal World SMC client to another |
 
 [GitHub issue tracker]:  https://github.com/ARM-software/tf-issues/issues
