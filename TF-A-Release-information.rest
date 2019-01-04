@@ -68,6 +68,9 @@ As mentioned in the `Platform compatibility policy`_, this is a live document ca
 | ``mpidr_mask_lower_afflvls()``,|             |         |                                                         |
 | and ``eret()``.                |             |         |                                                         |
 +--------------------------------+-------------+---------+---------------------------------------------------------+
+| Extra include paths in the     | Jan '18     | v2.1    | Now it is needed to use the full path of the common     |
+| Makefile in ``INCLUDES``.      |             |         | header files. More information in commit 09d40e0e0828.  |
++--------------------------------+-------------+---------+---------------------------------------------------------+
 
 *Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.*
 
