@@ -280,6 +280,8 @@ This allows the linker to put the data in a read-only data section instead of a 
 ## Year in copyright statements
 All files in the TF codebase start with a line like this:
 
-`Copyright (c) 2013-2018, ARM Limited and Contributors. All rights reserved.`
+`Copyright (c) 2013-2018, Arm Limited. All rights reserved.`
+
+Companies and contributors are encouraged to use their own name in the copyright holder.
 
 If a file is touched and the end year is no longer correct, it should be modified to reflect the current year. This is not strictly enforced and it is not necessary to update files solely to correct the year.
