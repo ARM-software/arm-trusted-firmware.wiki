@@ -185,21 +185,17 @@ For a header file called "some_driver.h" the style used by the Trusted Firmware 
 ```
 
 ## #include statements
-Any header files under `include/` are "system" includes and should be included using the `#include <file.h>` syntax. For new system includes directories, it may be necessary to add the directory to the existing list by adding a line like this to the platform makefile:
+Any header files under `include/` are "system" includes and should be included using the `#include <path/to/file.h>` syntax.
+
+Platforms are allowed to add more include paths to be passed to the compiler. This is needed in particular for the file ```platform_def.h```:
 
 ```
-PLAT_INCLUDES		+=	-Iinclude/plat/myplat
+PLAT_INCLUDES		+=	-Iinclude/plat/myplat/include
 ```
 
-Header files that are included from the same or relative directory as the source file are "user" includes and should be included using the `#include "relative-path/file.h"` syntax. It is also possible to add user include directories by adding a line like this to the platform makefile:
+Header files that are included from the same or relative directory as the source file are "user" includes and should be included using the `#include "relative-path/file.h"` syntax.
 
-```
-PLAT_INCLUDES		+=	-iquoteplat/myplat/myinclude
-```
-
-`#include` statements should be in alphabetical order, with "system" includes listed before "user" includes.
-
-Where possible, it is better to minimize `#include` statements in header files to avoid deep header nesting. Use forward declarations if the header doesn't actually make use of a struct/enum. The following guideline helps enable this.
+`#include` statements should be in alphabetical order, with "system" includes listed before "user" includes, and standard C library includes before anything else.
 
 ## Avoid anonymous typedefs of structs/enums in header files
 
