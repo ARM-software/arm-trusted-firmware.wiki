@@ -5,7 +5,6 @@ Please use the [GitHub issue tracker] for any feedback on this wiki.
 
 Contents:
 *   [Security Centre](ARM-Trusted-Firmware-Security-Centre)
-*   [Coding Guidelines](ARM-Trusted-Firmware-Coding-Guidelines)
 *   [Image Terminology](ARM-Trusted-Firmware-Image-Terminology)
 *   [FAQs](ARM-Trusted-Firmware-Frequently-Asked-Questions)
 *   [PSCI Performance on Juno](ARM-Trusted-Firmware-PSCI-Performance-on-Juno)
