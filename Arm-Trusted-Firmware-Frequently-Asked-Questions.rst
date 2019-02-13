@@ -95,5 +95,5 @@ want to use any of the functionality present in ``plat/arm`` files, please
 create a pull request that moves the code to ``plat/common`` so that it can be
 discussed.
 
-.. _release information: ./TF-A-Release-information.rst
+.. _release information: TF-A-Release-information
 .. _this Jenkins plugin: https://wiki.jenkins-ci.org/display/JENKINS/GitHub+pull+request+builder+plugin

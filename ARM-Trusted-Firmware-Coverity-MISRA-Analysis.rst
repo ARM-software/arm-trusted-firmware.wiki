@@ -24,6 +24,5 @@ last year and a half:
 |MISRA defects graph until 2018-11-29|
 
 .. |MISRA defects graph until 2018-11-29| image:: misra-graph-20181129.png
-   :target: misra-graph-20181129.png
 .. _MISRA C:2012 coding guidelines: https://www.misra.org.uk/Activities/MISRAC/tabid/160/Default.aspx
-.. _spreadsheet: ./MISRA-and-TF-Analysis-v1.3.ods
+.. _spreadsheet: MISRA-and-TF-Analysis-v1.3.ods
