@@ -84,16 +84,5 @@ this please". These are associated with Arm's Continuous Integration
 infrastructure and can be safely ignored. Those who are curious can see the
 documentation for `this Jenkins plugin`_ for more details.
 
-Can I use the code in ``plat/arm`` in my own platform port?
------------------------------------------------------------
-
-No. Only Arm development platforms (such as FVP and Juno) may use the
-functions/definitions in ``include/plat/arm/common/`` and the corresponding
-source files in ``plat/arm/common/``. This is done so that there are no
-dependencies between platforms maintained by different people/companies. If you
-want to use any of the functionality present in ``plat/arm`` files, please
-create a pull request that moves the code to ``plat/common`` so that it can be
-discussed.
-
 .. _release information: TF-A-Release-information
 .. _this Jenkins plugin: https://wiki.jenkins-ci.org/display/JENKINS/GitHub+pull+request+builder+plugin
