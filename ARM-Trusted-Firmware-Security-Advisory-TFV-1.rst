@@ -15,7 +15,7 @@
 | Impact         | Copy of unexpectedly large data into the free secure memory |
 |                | reported by BL1 platform code                               |
 +----------------+-------------------------------------------------------------+
-| Fix Version    | `Pull Request 783`_                                         |
+| Fix Version    | `Pull Request #783`_                                        |
 +----------------+-------------------------------------------------------------+
 | Credit         | IOActive                                                    |
 +----------------+-------------------------------------------------------------+
@@ -58,74 +58,74 @@ of the code:
 
 - Line 155:
 
-   .. code:: c
+  .. code:: c
 
-       /*
-        * If last block is more than expected then
-        * clip the block to the required image size.
-        */
-       if (image_desc->copied_size + block_size >
-            image_desc->image_info.image_size) {
-           block_size = image_desc->image_info.image_size -
-               image_desc->copied_size;
-           WARN("BL1-FWU: Copy argument block_size > remaining image size."
-               " Clipping block_size\n");
-       }
+    /*
+     * If last block is more than expected then
+     * clip the block to the required image size.
+     */
+    if (image_desc->copied_size + block_size >
+         image_desc->image_info.image_size) {
+        block_size = image_desc->image_info.image_size -
+            image_desc->copied_size;
+        WARN("BL1-FWU: Copy argument block_size > remaining image size."
+            " Clipping block_size\n");
+    }
 
-       /* Make sure the image src/size is mapped. */
-       if (bl1_plat_mem_check(image_src, block_size, flags)) {
-           WARN("BL1-FWU: Copy arguments source/size not mapped\n");
-           return -ENOMEM;
-       }
+    /* Make sure the image src/size is mapped. */
+    if (bl1_plat_mem_check(image_src, block_size, flags)) {
+        WARN("BL1-FWU: Copy arguments source/size not mapped\n");
+        return -ENOMEM;
+    }
 
-       INFO("BL1-FWU: Continuing image copy in blocks\n");
+    INFO("BL1-FWU: Continuing image copy in blocks\n");
 
-       /* Copy image for given block size. */
-       base_addr += image_desc->copied_size;
-       image_desc->copied_size += block_size;
-       memcpy((void *)base_addr, (const void *)image_src, block_size);
-       ...
+    /* Copy image for given block size. */
+    base_addr += image_desc->copied_size;
+    image_desc->copied_size += block_size;
+    memcpy((void *)base_addr, (const void *)image_src, block_size);
+    ...
 
-   This code fragment is executed when the image copy operation is performed in
-   blocks over multiple SMCs. ``block_size`` is an SMC argument and therefore
-   potentially controllable by an attacker. A very large value may result in an
-   integer overflow in the 1st ``if`` statement, which would bypass the check,
-   allowing an unclipped ``block_size`` to be passed into
-   ``bl1_plat_mem_check()``. If ``bl1_plat_mem_check()`` also passes, this may
-   result in an unexpectedly large copy of data into secure memory.
+  This code fragment is executed when the image copy operation is performed in
+  blocks over multiple SMCs. ``block_size`` is an SMC argument and therefore
+  potentially controllable by an attacker. A very large value may result in an
+  integer overflow in the 1st ``if`` statement, which would bypass the check,
+  allowing an unclipped ``block_size`` to be passed into
+  ``bl1_plat_mem_check()``. If ``bl1_plat_mem_check()`` also passes, this may
+  result in an unexpectedly large copy of data into secure memory.
 
 - Line 206:
 
-   .. code:: c
+  .. code:: c
 
-       /* Make sure the image src/size is mapped. */
-       if (bl1_plat_mem_check(image_src, block_size, flags)) {
-           WARN("BL1-FWU: Copy arguments source/size not mapped\n");
-           return -ENOMEM;
-       }
+    /* Make sure the image src/size is mapped. */
+    if (bl1_plat_mem_check(image_src, block_size, flags)) {
+        WARN("BL1-FWU: Copy arguments source/size not mapped\n");
+        return -ENOMEM;
+    }
 
-       /* Find out how much free trusted ram remains after BL1 load */
-       mem_layout = bl1_plat_sec_mem_layout();
-       if ((image_desc->image_info.image_base < mem_layout->free_base) ||
-            (image_desc->image_info.image_base + image_size >
-             mem_layout->free_base + mem_layout->free_size)) {
-           WARN("BL1-FWU: Memory not available to copy\n");
-           return -ENOMEM;
-       }
+    /* Find out how much free trusted ram remains after BL1 load */
+    mem_layout = bl1_plat_sec_mem_layout();
+    if ((image_desc->image_info.image_base < mem_layout->free_base) ||
+         (image_desc->image_info.image_base + image_size >
+          mem_layout->free_base + mem_layout->free_size)) {
+        WARN("BL1-FWU: Memory not available to copy\n");
+        return -ENOMEM;
+    }
 
-       /* Update the image size. */
-       image_desc->image_info.image_size = image_size;
+    /* Update the image size. */
+    image_desc->image_info.image_size = image_size;
 
-       /* Copy image for given size. */
-       memcpy((void *)base_addr, (const void *)image_src, block_size);
-       ...
+    /* Copy image for given size. */
+    memcpy((void *)base_addr, (const void *)image_src, block_size);
+    ...
 
-   This code fragment is executed during the 1st invocation of the image copy
-   operation. Both ``block_size`` and ``image_size`` are SMC arguments. A very
-   large value of ``image_size`` may result in an integer overflow in the 2nd
-   ``if`` statement, which would bypass the check, allowing execution to
-   proceed. If ``bl1_plat_mem_check()`` also passes, this may result in an
-   unexpectedly large copy of data into secure memory.
+  This code fragment is executed during the 1st invocation of the image copy
+  operation. Both ``block_size`` and ``image_size`` are SMC arguments. A very
+  large value of ``image_size`` may result in an integer overflow in the 2nd
+  ``if`` statement, which would bypass the check, allowing execution to proceed.
+  If ``bl1_plat_mem_check()`` also passes, this may result in an unexpectedly
+  large copy of data into secure memory.
 
 If the platform's implementation of ``bl1_plat_mem_check()`` is correct then it
 may help prevent the above 2 vulnerabilities from being exploited. However, the
@@ -134,25 +134,25 @@ ARM platform version of this function contains a similar vulnerability:
 - Line 88 of ``plat/arm/common/arm_bl1_fwu.c`` in function of
   ``bl1_plat_mem_check()``:
 
-   .. code:: c
+  .. code:: c
 
-       while (mmap[index].mem_size) {
-           if ((mem_base >= mmap[index].mem_base) &&
-               ((mem_base + mem_size)
-               <= (mmap[index].mem_base +
-               mmap[index].mem_size)))
-               return 0;
+    while (mmap[index].mem_size) {
+        if ((mem_base >= mmap[index].mem_base) &&
+            ((mem_base + mem_size)
+            <= (mmap[index].mem_base +
+            mmap[index].mem_size)))
+            return 0;
 
-           index++;
-       }
-       ...
+        index++;
+    }
+    ...
 
-   This function checks that the passed memory region is within one of
-   the regions mapped in by ARM platforms. Here, ``mem_size`` may be the
-   ``block_size`` passed from ``bl1_fwu_image_copy()``. A very large
-   value of ``mem_size`` may result in an integer overflow and the
-   function to incorrectly return success. Platforms that copy this
-   insecure pattern will have the same vulnerability.
+  This function checks that the passed memory region is within one of the
+  regions mapped in by ARM platforms. Here, ``mem_size`` may be the
+  ``block_size`` passed from ``bl1_fwu_image_copy()``. A very large value of
+  ``mem_size`` may result in an integer overflow and the function to incorrectly
+  return success. Platforms that copy this insecure pattern will have the same
+  vulnerability.
 
 .. _48bfb88: https://github.com/ARM-software/arm-trusted-firmware/commit/48bfb88
-.. _Pull Request 783: https://github.com/ARM-software/arm-trusted-firmware/pull/783
+.. _Pull Request #783: https://github.com/ARM-software/arm-trusted-firmware/pull/783
