@@ -14,7 +14,6 @@
 | Affected       |                                                             |
 +----------------+-------------------------------------------------------------+
 | Impact         | Leakage of secure world data to normal world                |
-|                |                                                             |
 +----------------+-------------------------------------------------------------+
 | Fix Version    | `Pull Request #1214`_, `Pull Request #1228`_,               |
 |                | `Pull Request #1240`_ and `Pull Request #1405`_             |

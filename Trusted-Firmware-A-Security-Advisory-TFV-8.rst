@@ -25,7 +25,7 @@ restore it before returning into the lower exception level software that called
 into the firmware. However, for an SMC exception, the general purpose registers
 ``x0`` to ``x3`` are not part of the CPU context saved on the stack.
 
-As per the `SMC calling convention`_, up to 4 values may be returned to the
+As per the `SMC Calling Convention`_, up to 4 values may be returned to the
 caller in registers ``x0`` to ``x3``. In TF-A, these return values are written
 into the CPU context, typically using one of the ``SMC_RETx()`` macros provided
 in the ``include/lib/aarch64/smccc_helpers.h`` header file.
@@ -95,5 +95,5 @@ line 19 (referring to the version of the code as of `commit c385955`_):
         stm sp, {r0-r12}
 
 .. _commit c385955: https://github.com/ARM-software/arm-trusted-firmware/commit/c385955
-.. _SMCCC: http://arminfo.emea.arm.com/help/topic/com.arm.doc.den0028b/ARM_DEN0028B_SMC_Calling_Convention.pdf
+.. _SMC Calling Convention: http://arminfo.emea.arm.com/help/topic/com.arm.doc.den0028b/ARM_DEN0028B_SMC_Calling_Convention.pdf
 .. _Pull Request #1710: https://github.com/ARM-software/arm-trusted-firmware/pull/1710
