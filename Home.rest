@@ -1,0 +1,29 @@
+As of April 2019 the `arm-trusted-firmware`_ project has relocated as a Github project to the TrustedFirmware.org `Trusted Firmware A`_ project. The Github project repository is now a read-only mirror of the TrustedFirmware.org project repository.
+
+The TrustedFirmware.org `Dashboard`_ provides access to facilities including source code, documentation, Gerrit review for submitting changes, a wiki, an issue/task workboard/tracker as well as showing recent activity in the project. This dashboard also provides detailed contributing guidelines.
+
+The information previously on this Github project wiki is now provided via pointers to TrustedFirmware.org content.
+
+Previous Wiki Contents:
+
+* `Security Centre`_
+
+* `Image Terminology`_
+
+* `FAQs`_
+
+* `PSCI Performance on Juno`_
+
+* `Coverity MISRA analysis`_
+
+* `TF-A Release information`_
+
+.. _arm-trusted-firmware: https://github.com/ARM-software/arm-trusted-firmware
+.. _Trusted Firmware A: https://developer.trustedfirmware.org/project/profile/1/
+.. _Dashboard: https://developer.trustedfirmware.org/project/1/item/view/55/
+.. _Security Centre: ARM-Trusted-Firmware-Security-Centre
+.. _Image Terminology: ARM-Trusted-Firmware-Image-Terminology
+.. _FAQs: ARM-Trusted-Firmware-Frequently-Asked-Questions
+.. _PSCI Performance on Juno: ARM-Trusted-Firmware-PSCI-Performance-on-Juno
+.. _Coverity MISRA analysis: ARM-Trusted-Firmware-Coverity-MISRA-Analysis
+.. _TF-A Release information: TF-A-Release-information
