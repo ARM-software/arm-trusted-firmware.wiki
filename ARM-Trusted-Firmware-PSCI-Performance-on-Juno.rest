@@ -1,0 +1,1 @@
+The contents of this page have relocated to: https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git/about/docs/psci-performance-juno.rst
