@@ -1,1 +1,1 @@
-This content has relocated to https://developer.trustedfirmware.org/w/tf_a/tf-a-misra-analysis/
+The contents of this page have relocated to https://developer.trustedfirmware.org/w/tf_a/tf-a-misra-analysis/
