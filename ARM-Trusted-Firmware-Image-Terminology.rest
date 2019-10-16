@@ -1,1 +1,1 @@
-The contents of this page have relocated to: https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git/about/docs/image-terminology.rst
+The contents of this page have relocated to: https://trustedfirmware-a.readthedocs.io/en/latest/getting_started/image-terminology.html
