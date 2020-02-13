@@ -1,1 +1,1 @@
-The contents of this page have relocated to: https://trustedfirmware-a.readthedocs.io/en/latest/process/release-information.html
+The contents of this page have relocated to:  https://trustedfirmware-a.readthedocs.io/en/latest/about/release-information.html
